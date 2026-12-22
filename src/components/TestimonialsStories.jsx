@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './TestimonialsStories.module.css';
 
+import juliana from '../assets/juliana.avif';
+import fernanda from '../assets/fernanda.jpg';
+import mariana from '../assets/mariana.jpg';
+import camila from '../assets/camila.jpg';
+
 const STORIES_DATA = [
   {
     id: 1,
@@ -10,7 +15,7 @@ const STORIES_DATA = [
     role: 'Cliente desde 2024',
     procedure: 'Massagem Relaxante',
     serviceSlug: 'massagem-relaxante',
-    avatar: 'https://unsplash.com',
+    avatar: mariana,
     quote: '“Entrei com os ombros travados de cansaço e saí flutuando. O ambiente é silencioso, cheiroso e o atendimento realmente não tem pressa. É o meu momento sagrado da semana.”',
   },
   {
@@ -19,7 +24,7 @@ const STORIES_DATA = [
     role: 'Cliente recorrente',
     procedure: 'Limpeza de Pele Profunda',
     serviceSlug: 'limpeza-de-pele',
-    avatar: 'https://unsplash.com',
+    avatar: camila,
     quote: '“Sempre tive medo de limpeza de pele por ter rosto sensível, mas na Aura foi super delicado. Saí sem nenhuma vermelhidão e com a pele respirando.”',
   },
   {
@@ -28,7 +33,7 @@ const STORIES_DATA = [
     role: 'Cliente Aura',
     procedure: 'Peeling Renovador',
     serviceSlug: 'peeling',
-    avatar: 'https://unsplash.com',
+    avatar: fernanda,
     quote: '“Fiz o protocolo de peeling e o viço da minha pele mudou completamente. O cuidado em explicar cada etapa passa uma segurança absurda.”',
   },
   {
@@ -37,7 +42,7 @@ const STORIES_DATA = [
     role: 'Cliente Aura',
     procedure: 'Massagem Relaxante',
     serviceSlug: 'massagem-relaxante',
-    avatar: 'https://unsplash.com',
+    avatar: juliana,
     quote: '“Desde o chá na recepção até a maca aquecida, tudo faz você se sentir única. Melhor experiência de spa que já tive.”',
   },
 ];
