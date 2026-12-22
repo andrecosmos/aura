@@ -1,0 +1,228 @@
+.section {
+  padding: 5.5rem 1.5rem;
+  background-color: var(--bg-primary);
+}
+
+.container {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* BARRA DE AVATARES (ESTILO STORIES) */
+.storiesBar {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  scrollbar-width: none;
+}
+
+.storiesBar::-webkit-scrollbar {
+  display: none;
+}
+
+.storyTrigger {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.avatarRing {
+  padding: 3px;
+  border-radius: 9999px;
+  border: 2px solid var(--border-sand);
+  transition: all 0.3s ease;
+}
+
+.avatarRingActive {
+  border-color: var(--accent-gold);
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(168, 123, 70, 0.28);
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  object-fit: cover;
+  display: block;
+}
+
+.storyName {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.storyNameActive {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* CARD DO DEPOIMENTO ATIVO */
+.storyCard {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-sand);
+  border-radius: 1.75rem;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 18px 40px -15px rgba(59, 45, 34, 0.08);
+  overflow: hidden;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .storyCard {
+    padding: 2.75rem 3rem;
+  }
+}
+
+/* Barrinhas de progresso no topo do card (Estilo Stories) */
+.progressRow {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.progressTrack {
+  height: 3px;
+  background-color: rgba(168, 123, 70, 0.18);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--accent-gold);
+  border-radius: 9999px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.2rem;
+  color: var(--accent-gold);
+}
+
+.procedureBadge {
+  background-color: rgba(168, 123, 70, 0.12);
+  color: var(--accent-gold-hover);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+}
+
+.quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 1.75rem;
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(212, 198, 186, 0.5);
+}
+
+.clientInfo strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.clientInfo span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bookSameBtn {
+  background: none;
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.25s ease;
+}
+
+.bookSameBtn:hover {
+  background-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+/* Setas laterais discretas para navegar */
+.navControls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.arrowBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-sand);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arrowBtn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}

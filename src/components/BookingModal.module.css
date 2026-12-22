@@ -1,0 +1,127 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(44, 37, 32, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end; /* No mobile sobe como gaveta de app */
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+}
+
+.modalBox {
+  background-color: var(--bg-primary);
+  width: 100%;
+  height: 90vh; /* Ocupa 90% da tela no celular estilo app */
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-sand);
+}
+
+@media (min-width: 768px) {
+  .modalBox {
+    max-width: 58rem;
+    height: 85vh;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerIcon {
+  color: var(--accent-gold);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.externalLink {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-sand);
+  white-space: nowrap;
+}
+
+.externalLink:hover {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: none;
+  background-color: rgba(168, 123, 70, 0.12);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.closeBtn:hover {
+  background-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+
+.iframeWrapper {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #ffffff;
+}
+
+.iframe {
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}

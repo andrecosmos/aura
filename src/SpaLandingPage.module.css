@@ -1,0 +1,608 @@
+/* Variáveis da Paleta Spa Acolhedor */
+/* Variáveis atualizadas com a Identidade Visual Aura Beleza & Estética */
+.pageWrapper {
+  --bg-primary: #F5F0EC;          /* Base clara inspirada no fundo da logo */
+  --bg-secondary: #DFD5CE;        /* Tom exato do fundo da logo para seções de contraste */
+  --bg-card: #FAF6F2;             /* Creme suave para destacar os cards */
+  --text-primary: #3B2D22;        /* Marrom cacau profundo para leitura nítida */
+  --text-secondary: #635347;      /* Tom terroso médio para subtítulos */
+  --text-muted: #8A7A6E;          /* Notas e rodapés */
+  --accent-olive: #A87B46;        /* Substituído pelo Dourado Bronze exato da logo */
+  --accent-olive-hover: #8C6334;  /* Bronze mais escuro no hover */
+  --accent-terracotta: #B68A56;   /* Dourado âmbar secundário */
+  --accent-terracotta-hover: #966E3E;
+  --border-sand: #D4C6BA;         /* Bordas sutis combinando com o nude da logo */
+
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+
+/* 1. HERO SECTION */
+.heroSection {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  filter: brightness(0.75);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(44, 37, 32, 0.45),
+    rgba(44, 37, 32, 0.35),
+    var(--bg-primary)
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 0; /* Empurra o texto para baixo da Navbar */
+  text-align: center;
+  color: var(--bg-primary);
+}
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  color: #E6DDD0;
+}
+
+.heroTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.heroSubtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: rgba(249, 246, 240, 0.92);
+  font-weight: 300;
+  margin: 0 auto 2.5rem;
+  max-width: 36rem;
+  line-height: 1.6;
+}
+
+/* BOTÕES */
+.primaryBtn {
+  background-color: var(--accent-olive);
+  color: var(--bg-primary);
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 25px -5px rgba(74, 93, 78, 0.4);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: background-color 0.3s ease;
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-olive-hover);
+}
+
+.secondaryBtn {
+  background-color: var(--accent-terracotta);
+  color: #ffffff;
+  padding: 1rem 1.75rem;
+  border-radius: 9999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 8px 20px -4px rgba(184, 107, 82, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background-color: var(--accent-terracotta-hover);
+}
+
+/* 2. DESTAQUE MASSAGEM RELAXANTE */
+.featuredSection {
+  padding: 6rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .featuredGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.parallaxWrapper {
+  position: relative;
+  height: 500px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px rgba(44, 37, 32, 0.15);
+}
+
+.parallaxImage {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  margin-top: -2.5rem;
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(249, 246, 240, 0.92);
+  backdrop-filter: blur(6px);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-olive);
+}
+
+.featuredText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sectionTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.bodyText {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
+
+.checkIcon {
+  color: var(--accent-olive);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 3. VITRINE FACIAL (CARDS) */
+.facialSection {
+  padding: 5rem 1.5rem;
+  background-color: var(--bg-secondary);
+}
+
+.facialContainer {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto 4rem;
+}
+
+.sectionEyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.serviceCard {
+  background-color: var(--bg-primary);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(229, 222, 201, 0.7);
+  box-shadow: 0 4px 20px rgba(44, 37, 32, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.4s ease;
+}
+
+.serviceCard:hover {
+  box-shadow: 0 20px 35px -10px rgba(44, 37, 32, 0.12);
+}
+
+.cardImageWrapper {
+  position: relative;
+  height: 16rem;
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serviceCard:hover .cardImage {
+  transform: scale(1.06);
+}
+
+.durationTag {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgba(44, 37, 32, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cardBody {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.cardSubtitle {
+  color: var(--accent-terracotta);
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.cardDescription {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.cardBtn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--accent-olive);
+  background-color: transparent;
+  color: var(--accent-olive);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.cardBtn:hover {
+  background-color: var(--accent-olive);
+  color: #ffffff;
+}
+
+/* 4. CHAMADA FINAL */
+.ctaSection {
+  padding: 6rem 1.5rem 8rem;
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.heartIcon {
+  color: var(--accent-terracotta);
+  margin: 0 auto 1.25rem;
+}
+
+.ctaSubtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  font-weight: 300;
+  margin: 1rem 0 2rem;
+}
+
+.ctaNote {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+/* BARRA FIXA MOBILE */
+.stickyMobileBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(249, 246, 240, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border-sand);
+  padding: 0.75rem 1.25rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .stickyMobileBar {
+    display: none;
+  }
+}
+
+.stickyLabelSmall {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stickyLabelBold {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.stickyBtn {
+  background-color: var(--accent-olive);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+/* CABEÇALHO FLUTUANTE (NAVBAR) */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+
+/* Efeito de vidro suave quando o usuário rola a página */
+.navbarScrolled {
+  background-color: rgba(245, 240, 236, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0.85rem 2rem;
+  box-shadow: 0 4px 20px rgba(59, 45, 34, 0.06);
+  border-bottom: 1px solid rgba(212, 198, 186, 0.4);
+}
+
+.navLogo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.navLogo:hover {
+  transform: scale(1.03);
+}
+
+.navLinks {
+  display: none;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .navLinks {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.navLink {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #F5F0EC;
+  transition: color 0.3s ease;
+}
+
+.navbarScrolled .navLink {
+  color: var(--text-primary);
+}
+
+.navLink:hover {
+  color: var(--accent-olive);
+}
+
+.navBtn {
+  background-color: var(--accent-olive);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.navBtn:hover {
+  background-color: var(--accent-olive-hover);
+}
+
+/* RODAPÉ (FOOTER) */
+.footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-sand);
+  padding: 4.5rem 1.5rem 6rem;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 3rem;
+  }
+}
+
+.footerContainer {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footerContainer {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+.footerLogo {
+  height: 64px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.footerTagline {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 20rem;
+}
+
+.footerHeading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.footerList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.footerItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.footerIcon {
+  color: var(--accent-olive);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-top: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.socialLink:hover {
+  color: var(--accent-olive);
+}
+
+.footerBottom {
+  max-width: 72rem;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(59, 45, 34, 0.1);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,190 @@
+/* CABEÇALHO SUPERIOR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Degradê escuro sutil no topo para dar leitura perfeita ao logo e links */
+  background: linear-gradient(to bottom, rgba(44, 37, 32, 0.55) 0%, rgba(44, 37, 32, 0) 100%);
+  transition: all 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .navbar {
+    padding: 1.1rem 2.5rem;
+    justify-content: space-between;
+  }
+}
+
+.scrolled {
+  background: rgba(245, 240, 236, 0.96);
+  backdrop-filter: blur(12px);
+  padding: 0.5rem 1.5rem; /* Mais fina ao rolar para não cobrir a tela */
+  box-shadow: 0 4px 20px rgba(59, 45, 34, 0.08);
+  border-bottom: 1px solid rgba(212, 198, 186, 0.6);
+}
+
+@media (min-width: 768px) {
+  .scrolled {
+    padding: 0.55rem 2.5rem;
+  }
+}
+
+/* Logo imponente no topo, mas enxuto ao rolar */
+.logo {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .logo {
+    height: 82px;
+  }
+}
+
+.scrolled .logo {
+  height: 46px;
+}
+
+@media (min-width: 768px) {
+  .scrolled .logo {
+    height: 52px;
+  }
+}
+/* LINKS E BOTÃO DESKTOP */
+.desktopNav {
+  display: none;
+  gap: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.navLink {
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #F5F0EC;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.scrolled .navLink {
+  color: var(--text-primary);
+}
+
+.navLink:hover,
+.desktopActive {
+  color: var(--accent-gold) !important;
+}
+
+.desktopBtn {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktopBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--accent-gold);
+    color: #ffffff;
+    border: none;
+    padding: 0.65rem 1.45rem;
+    border-radius: 9999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .desktopBtn:hover {
+    background-color: var(--accent-gold-hover);
+  }
+}
+
+/* BARRA INFERIOR ESTILO APLICATIVO (APENAS MOBILE) */
+.appBottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: rgba(245, 240, 236, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-sand);
+  box-shadow: 0 -4px 20px rgba(59, 45, 34, 0.08);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .appBottomBar {
+    display: none;
+  }
+}
+
+.appTabItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.45rem 0.25rem;
+  margin: 0 0.2rem;
+  border-radius: 0.85rem;
+  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.activeTab {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* Pílula animada que desliza por trás do item ativo */
+.activeIndicator {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(168, 123, 70, 0.14);
+  border-radius: 0.85rem;
+  z-index: -1;
+}
+
+/* Botão de Agendar em Destaque na Barra App */
+.appTabBook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.85rem;
+  padding: 0.5rem 0.25rem;
+  margin: 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(168, 123, 70, 0.35);
+  -webkit-tap-highlight-color: transparent;
+}
