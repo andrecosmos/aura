@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import styles from './FloatingActions.module.css';
 
-const WHATSAPP_NUMBER = "5511999999999";
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Olá! Vim pela página da Aura Beleza & Estética e gostaria de tirar uma dúvida sobre os procedimentos."
 );
@@ -44,7 +44,7 @@ export default function FloatingActions() {
 
       {/* Botão Flutuante WhatsApp */}
       <motion.a
-        href={`https://wa.me{WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
         target="_blank"
         rel="noopener noreferrer"
         whileHover={{ scale: 1.07 }}
