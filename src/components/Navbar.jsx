@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Heart, MapPin, Calendar } from 'lucide-react';
 import styles from './Navbar.module.css';
@@ -10,15 +10,6 @@ const NAV_ITEMS = [
   { id: 'corporais', label: 'Corporais', desktopLabel: 'Tratamentos Corporais', icon: Calendar },
   { id: 'contato', label: 'Clínica', desktopLabel: 'A Clínica', icon: MapPin },
 ];
-
-const handleNavClick = (e, sectionId) => {
-  e.preventDefault();
-  setActiveSection(sectionId);
-  const target = document.getElementById(sectionId);
-  if (target) {
-    target.scrollIntoView({ behavior: 'smooth' });
-  }
-};
 
 export default function Navbar({ onBook }) {
   const [scrolled, setScrolled] = useState(false);
@@ -115,14 +106,6 @@ export default function Navbar({ onBook }) {
               );
             })}
 
-       <motion.button
-          whileTap={{ scale: 0.92 }}
-          onClick={() => onBook()}
-          className={styles.appTabBook}
-        >
-          <Calendar size={20} strokeWidth={2} />
-          <span>Agendar</span>
-        </motion.button>
       </nav>
     </>
   );

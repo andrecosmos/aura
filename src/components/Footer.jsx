@@ -1,4 +1,3 @@
-import React from 'react';
 import { Clock, MapPin, Phone } from 'lucide-react';
 import styles from './Footer.module.css';
 import logoAura from '../assets/logoAura.png';
