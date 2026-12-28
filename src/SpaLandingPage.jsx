@@ -4,7 +4,7 @@ import { Clock, Heart, Calendar, ArrowRight, CheckCircle2, MapPin, Phone} from '
 import styles from './SpaLandingPage.module.css';
 import est33 from './assets/est33.png';
 import est2 from './assets/est2.png';
-import est0 from './assets/est0.png';
+import est44 from './assets/est44.png';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import TestimonialsStories from './components/TestimonialsStories';
@@ -110,7 +110,7 @@ export default function SpaLandingPage() {
           <div className={styles.parallaxWrapper}>
             <motion.img
               style={{ y: yParallax }}
-              src={est0}
+              src={est44}
               alt="Massagem Relaxante em ambiente de spa"
               className={styles.parallaxImage}
             />

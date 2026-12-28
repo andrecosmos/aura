@@ -25,7 +25,7 @@ export default function Footer() {
             </li>
             <li className={styles.listItem}>
               <Phone size={18} className={styles.icon} />
-              <span>(11) 99999-9999</span>
+              <span>(11) 98279-8570</span>
             </li>
           </ul>
         </div>
