@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, Heart, Calendar, ArrowRight, CheckCircle2, MapPin, Phone} from 'lucide-react';
 import styles from './SpaLandingPage.module.css';
-import est2 from './assets/est2.png';
+import est33 from './assets/est33.png';
 import est3 from './assets/est3.png';
 import est0 from './assets/est0.png';
 import Navbar from './components/Navbar';
@@ -128,7 +128,7 @@ export default function SpaLandingPage() {
           >
             <h2 className={styles.sectionTitle}>
               Massagem Relaxante :   
-              O alívio que o seu corpo pede.
+              A pausa que seu corpo pede.
             </h2>
             <p className={styles.bodyText}>
               Esqueça a pressa lá fora. Com manobras profundas, aromaterapia personalizada e toque acolhedor, dissolvemos os pontos de tensão acumulados e devolvemos a leveza para a sua rotina.
@@ -183,7 +183,7 @@ export default function SpaLandingPage() {
               subtitle="Pele leve, purificada e respirando novamente."
               description="Remoção gentil de impurezas combinada com hidratação calmante, sem agressões e respeitando a sensibilidade do seu rosto."
               duration="60 min"
-              image={est2}
+              image={est33}
               onBook={() => handleBooking('limpeza-de-pele')}
             />
 
