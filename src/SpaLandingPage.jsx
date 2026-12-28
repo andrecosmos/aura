@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, Heart, Calendar, ArrowRight, CheckCircle2, MapPin, Phone} from 'lucide-react';
 import styles from './SpaLandingPage.module.css';
 import est33 from './assets/est33.png';
-import est3 from './assets/est3.png';
+import est2 from './assets/est2.png';
 import est0 from './assets/est0.png';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -127,7 +127,8 @@ export default function SpaLandingPage() {
             className={styles.featuredText}
           >
             <h2 className={styles.sectionTitle}>
-              Massagem Relaxante :   
+              Massagem Relaxante : 
+              <br />  
               A pausa que seu corpo pede.
             </h2>
             <p className={styles.bodyText}>
