@@ -1,6 +1,8 @@
 import est33 from '../assets/est33.png';
 import est2 from '../assets/est2.png';
 import est44 from '../assets/est44.png';
+import est55 from '../assets/est55.png';
+import est66 from '../assets/est66.png';
 
 export const SERVICES = [
   {
@@ -30,17 +32,43 @@ export const SERVICES = [
     section: 'faciais',
   },
   {
-    slug: 'peeling',
-    title: 'Peeling Renovador',
-    subtitle: 'Textura uniforme, viço e luminosidade natural.',
+    slug: 'Microagulhamento',
+    title: 'Microagulhamento Biológico',
+    subtitle: 'Microagulhamento Biológico – Renovação e Rejuvenescimento da Pele',
     shortDescription:
-      'Renovação celular sob medida para suavizar manchas, linhas finas e devolver o brilho saudável da pele bem cuidada.',
+      'Tratamento estético que utiliza microespiculas  para estimular o processo natural de renovação celular e favorecer a produção de colágeno e elastina. Associado a ativos específicos, o procedimento auxilia na melhora da textura, uniformidade e qualidade da pele.',
     longDescription:
-      'Um protocolo renovador pensado para estimular uma pele com textura mais uniforme, viço e luminosidade natural, com orientação individualizada.',
+      'Tratamento estético que utiliza microespiculas  para estimular o processo natural de renovação celular e favorecer a produção de colágeno e elastina. Associado a ativos específicos, o procedimento auxilia na melhora da textura, uniformidade e qualidade da pele.',
     duration: '45 min',
-    price: 'R$ 180,00',
+    price: 'R$ 130,00',
     image: est33,
     section: 'faciais',
+  },
+  {
+    slug: 'Ultracavitação',
+    title: 'Ultracavitação',
+    subtitle: 'Redução de Medidas e Modelagem Corporal.',
+    shortDescription:
+      'A ultracavitação é um tratamento estético não invasivo que utiliza ondas de ultrassom de baixa frequência para atuar no tecido adiposo, auxiliando na redução de gordura localizada e na melhora do contorno corporal.',
+    longDescription:
+      'A ultracavitação é um tratamento estético não invasivo que utiliza ondas de ultrassom de baixa frequência para atuar no tecido adiposo, auxiliando na redução de gordura localizada e na melhora do contorno corporal.',
+    duration: '45 min',
+    price: 'R$ 210,00',
+    image: est55,
+    section: 'corporais',
+  },
+  {
+    slug: 'Radiofrequência',
+    title: 'Radiofrequência',
+    subtitle: 'Radiofrequência – Redução de Medidas e  Flacidez .',
+    shortDescription:
+      'A radiofrequência é um tratamento estético não invasivo que utiliza energia eletromagnética para promover o aquecimento controlado das camadas mais profundas da pele, estimulando a produção de colágeno, elastina e redução das celulas de gordura.',
+    longDescription:
+      'A radiofrequência é um tratamento estético não invasivo que utiliza energia eletromagnética para promover o aquecimento controlado das camadas mais profundas da pele, estimulando a produção de colágeno, elastina e redução das celulas de gordura.',
+    duration: '45 min',
+    price: 'R$ 210,00',
+    image: est66,
+    section: 'corporais',
   },
 ];
 

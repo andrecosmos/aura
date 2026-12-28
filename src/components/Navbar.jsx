@@ -7,6 +7,7 @@ import logoAura from '../assets/logoAura.png';
 const NAV_ITEMS = [
   { id: 'massagem', label: 'Massagem', desktopLabel: 'Massagem Relaxante', icon: Heart },
   { id: 'faciais', label: 'Faciais', desktopLabel: 'Cuidados Faciais', icon: Sparkles },
+  { id: 'corporais', label: 'Corporais', desktopLabel: 'Tratamentos Corporais', icon: Calendar },
   { id: 'contato', label: 'Clínica', desktopLabel: 'A Clínica', icon: MapPin },
 ];
 

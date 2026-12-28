@@ -39,6 +39,7 @@ export default function SpaLandingPage() {
   const [bookingUrl, setBookingUrl] = useState(BOOKING_URL);
   const massageService = getServiceBySlug('massagem-relaxante');
   const facialServices = SERVICES.filter((service) => service.section === 'faciais');
+  const corporalServices = SERVICES.filter((service) => service.section === 'corporais');
 
   // Função única e limpa para todos os botões da página
  const handleBooking = (serviceSlug) => {
@@ -200,6 +201,40 @@ export default function SpaLandingPage() {
 
           <div className={styles.cardsGrid}>
             {facialServices.map((service) => (
+              <ServiceCard
+                key={service.slug}
+                title={service.title}
+                subtitle={service.subtitle}
+                description={service.shortDescription}
+                duration={service.duration}
+                price={service.price}
+                image={service.image}
+                onBook={() => handleBooking(service.slug)}
+                onDetails={() => setSelectedService(service)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. TRATAMENTOS CORPORAIS: RADIOFREQUÊNCIA */}
+      <section id="corporais" className={styles.facialSection}>
+        <div className={styles.facialContainer}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className={styles.sectionHeader}
+          >
+            <span className={styles.sectionEyebrow}>Tratamentos Corporais</span>
+            <h2 className={styles.sectionTitle}>
+              A tecnologia a serviço do seu bem estar.
+            </h2>
+          </motion.div>
+
+          <div className={styles.cardsGrid}>
+            {corporalServices.map((service) => (
               <ServiceCard
                 key={service.slug}
                 title={service.title}
