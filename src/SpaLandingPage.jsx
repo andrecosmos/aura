@@ -1,10 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Clock, Heart, Calendar, ArrowRight, CheckCircle2, MapPin, Phone} from 'lucide-react';
+import { Clock, Heart, Calendar, ArrowRight, CheckCircle2 } from 'lucide-react';
 import styles from './SpaLandingPage.module.css';
-import est33 from './assets/est33.png';
-import est2 from './assets/est2.png';
-import est44 from './assets/est44.png';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import TestimonialsStories from './components/TestimonialsStories';
@@ -12,9 +9,20 @@ import BookingModal from './components/BookingModal';
 import herospa from './assets/herospa.mp4';
 import heroposter from './assets/heroposter.jpg';
 import FloatingActions from './components/FloatingActions';
+import { getServiceBySlug, SERVICES } from './data/services';
+import ServiceDetailsModal from './components/ServiceDetailsModal';
+import WhatsAppLink from './components/WhatsAppLink';
 
 // Link base do seu sistema próprio de agendamento
 const BOOKING_URL = "https://jareserva-app-lime.vercel.app/aura";
+
+const buildBookingUrl = (serviceSlug) => {
+  if (!serviceSlug) return BOOKING_URL;
+
+  const url = new URL(BOOKING_URL);
+  url.searchParams.set('service', serviceSlug);
+  return url.toString();
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -27,30 +35,31 @@ const fadeUp = {
 
 export default function SpaLandingPage() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  const [bookingUrl, setBookingUrl] = useState(BOOKING_URL);
+  const massageService = getServiceBySlug('massagem-relaxante');
+  const facialServices = SERVICES.filter((service) => service.section === 'faciais');
 
   // Função única e limpa para todos os botões da página
- const handleBooking = () => {
+ const handleBooking = (serviceSlug) => {
+  const serviceBookingUrl = buildBookingUrl(serviceSlug);
+  setBookingUrl(serviceBookingUrl);
+
   // Se for tela de celular (< 768px), abre direto em tela cheia para melhor experiência
   if (window.innerWidth < 768) {
-    window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
+    window.open(serviceBookingUrl, '_blank', 'noopener,noreferrer');
   } else {
     setIsBookingOpen(true);
   }
 };
 
-
-
-
-  const [scrolled, setScrolled] = useState(false);
+ const handleDetailBooking = () => {
+  const serviceSlug = selectedService?.slug;
+  setSelectedService(null);
+  handleBooking(serviceSlug);
+ };
   const { scrollY } = useScroll();
   const yParallax = useTransform(scrollY, [300, 1000], [-40, 40]);
-
-  // Detecta a rolagem para ativar o fundo claro no cabeçalho
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
  
    
@@ -110,7 +119,7 @@ export default function SpaLandingPage() {
           <div className={styles.parallaxWrapper}>
             <motion.img
               style={{ y: yParallax }}
-              src={est44}
+              src={massageService.image}
               alt="Massagem Relaxante em ambiente de spa"
               className={styles.parallaxImage}
             />
@@ -132,7 +141,7 @@ export default function SpaLandingPage() {
               A pausa que seu corpo pede.
             </h2>
             <p className={styles.bodyText}>
-              Esqueça a pressa lá fora. Com manobras profundas, aromaterapia personalizada e toque acolhedor, dissolvemos os pontos de tensão acumulados e devolvemos a leveza para a sua rotina.
+              {massageService.shortDescription}
             </p>
 
             <ul className={styles.benefitsList}>
@@ -148,15 +157,26 @@ export default function SpaLandingPage() {
               ))}
             </ul>
 
-            <div>
-              <motion.button
-                whileHover={{ x: 4 }}
-                onClick={() => handleBooking('massagem-relaxante')}
-                className={styles.secondaryBtn}
-              >
-                Agendar minha Massagem Relaxante
-                <ArrowRight size={18} />
-              </motion.button>
+            <div className={styles.featuredActions}>
+              <span className={styles.featuredPrice}>{massageService.price}</span>
+              <div className={styles.featuredButtons}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedService(massageService)}
+                  className={styles.detailsBtn}
+                >
+                  Ver detalhes
+                </button>
+                <WhatsAppLink serviceName={massageService.title} compact />
+                <motion.button
+                  whileHover={{ x: 4 }}
+                  onClick={() => handleBooking('massagem-relaxante')}
+                  className={styles.secondaryBtn}
+                >
+                  Agendar minha Massagem Relaxante
+                  <ArrowRight size={18} />
+                </motion.button>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -179,23 +199,19 @@ export default function SpaLandingPage() {
           </motion.div>
 
           <div className={styles.cardsGrid}>
-            <ServiceCard
-              title="Limpeza de Pele Profunda"
-              subtitle="Pele leve, purificada e respirando novamente."
-              description="Remoção gentil de impurezas combinada com hidratação calmante, sem agressões e respeitando a sensibilidade do seu rosto."
-              duration="60 min"
-              image={est2}
-              onBook={() => handleBooking('limpeza-de-pele')}
-            />
-
-            <ServiceCard
-              title="Peeling Renovador"
-              subtitle="Textura uniforme, viço e luminosidade natural."
-              description="Renovação celular sob medida para suavizar manchas, linhas finas e devolver o brilho saudável da pele bem cuidada."
-              duration="45 min"
-              image={est33}
-              onBook={() => handleBooking('peeling')}
-            />
+            {facialServices.map((service) => (
+              <ServiceCard
+                key={service.slug}
+                title={service.title}
+                subtitle={service.subtitle}
+                description={service.shortDescription}
+                duration={service.duration}
+                price={service.price}
+                image={service.image}
+                onBook={() => handleBooking(service.slug)}
+                onDetails={() => setSelectedService(service)}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -242,7 +258,12 @@ export default function SpaLandingPage() {
       <BookingModal
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
-        bookingUrl={BOOKING_URL}
+        bookingUrl={bookingUrl}
+      />
+      <ServiceDetailsModal
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+        onBook={handleDetailBooking}
       />
     </div>
 
@@ -250,7 +271,7 @@ export default function SpaLandingPage() {
   );
 }
 
-function ServiceCard({ title, subtitle, description, duration, image, onBook }) {
+function ServiceCard({ title, subtitle, description, duration, price, image, onBook, onDetails }) {
   return (
     <motion.div
       initial="hidden"
@@ -260,7 +281,10 @@ function ServiceCard({ title, subtitle, description, duration, image, onBook }) 
       whileHover={{ y: -6 }}
       className={styles.serviceCard}
     >
-      <div className={styles.cardImageWrapper}>
+      <div
+        className={styles.cardImageWrapper}
+        style={{ '--card-image': `url("${image}")` }}
+      >
         <img src={image} alt={title} className={styles.cardImage} />
         <span className={styles.durationTag}>
           <Clock size={14} /> {duration}
@@ -272,12 +296,22 @@ function ServiceCard({ title, subtitle, description, duration, image, onBook }) 
           <h3 className={styles.cardTitle}>{title}</h3>
           <p className={styles.cardSubtitle}>{subtitle}</p>
           <p className={styles.cardDescription}>{description}</p>
+          <div className={styles.cardPriceRow}>
+            <span>{duration}</span>
+            <strong className={styles.cardPrice}>{price}</strong>
+          </div>
         </div>
 
-        <button onClick={onBook} className={styles.cardBtn}>
-          Agendar {title}
-          <ArrowRight size={16} />
-        </button>
+        <div className={styles.cardActions}>
+          <button type="button" onClick={onDetails} className={styles.cardDetailsBtn}>
+            Ver detalhes
+          </button>
+          <WhatsAppLink serviceName={title} compact />
+          <button type="button" onClick={onBook} className={styles.cardBtn}>
+            Agendar {title}
+            <ArrowRight size={16} />
+          </button>
+        </div>
       </div>
     </motion.div>
   );

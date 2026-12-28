@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import styles from './FloatingActions.module.css';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
 
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Olá! Vim pela página da Aura Beleza & Estética e gostaria de tirar uma dúvida sobre os procedimentos."
+const WHATSAPP_URL = buildWhatsAppUrl(
+  'Olá! Vim pela página da Aura Beleza & Estética e gostaria de tirar uma dúvida sobre os procedimentos.',
 );
 
 export default function FloatingActions() {
@@ -44,7 +44,7 @@ export default function FloatingActions() {
 
       {/* Botão Flutuante WhatsApp */}
       <motion.a
-        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         whileHover={{ scale: 1.07 }}
@@ -52,6 +52,10 @@ export default function FloatingActions() {
         className={styles.whatsappBtn}
         aria-label="Falar pelo WhatsApp"
         title="Tirar dúvidas no WhatsApp"
+        aria-disabled={!WHATSAPP_URL}
+        onClick={(event) => {
+          if (!WHATSAPP_URL) event.preventDefault();
+        }}
       >
         <MessageCircle size={26} fill="currentColor" />
       </motion.a>

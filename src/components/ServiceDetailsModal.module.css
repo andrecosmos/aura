@@ -1,0 +1,169 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background-color: rgba(44, 37, 32, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.modalBox {
+  position: relative;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-sand);
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: 0 -12px 40px rgba(44, 37, 32, 0.28);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-sand);
+  border-radius: 9999px;
+  background-color: rgba(250, 246, 242, 0.94);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.imagePane {
+  min-height: 15rem;
+  max-height: 34vh;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+}
+
+.serviceImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.contentPane {
+  padding: 2rem 1.5rem 2.25rem;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--accent-terracotta);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin-top: 0.55rem;
+  color: var(--accent-terracotta);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0 1.25rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border-sand);
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.price {
+  color: var(--accent-olive);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.bookBtn {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 0.95rem 1.25rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--accent-olive);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bookBtn:hover {
+  background-color: var(--accent-olive-hover);
+}
+
+@media (min-width: 768px) {
+  .backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .modalBox {
+    width: min(58rem, 100%);
+    height: min(38rem, 85vh);
+    max-height: none;
+    overflow: hidden;
+    grid-template-columns: minmax(18rem, 0.9fr) minmax(22rem, 1.1fr);
+    border-radius: 1.5rem;
+  }
+
+  .closeBtn {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .imagePane {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .contentPane {
+    overflow-y: auto;
+    padding: 3.25rem 3rem 2.5rem;
+  }
+}
