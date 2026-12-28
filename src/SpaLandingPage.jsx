@@ -183,7 +183,7 @@ export default function SpaLandingPage() {
               subtitle="Pele leve, purificada e respirando novamente."
               description="Remoção gentil de impurezas combinada com hidratação calmante, sem agressões e respeitando a sensibilidade do seu rosto."
               duration="60 min"
-              image={est33}
+              image={est2}
               onBook={() => handleBooking('limpeza-de-pele')}
             />
 
@@ -192,7 +192,7 @@ export default function SpaLandingPage() {
               subtitle="Textura uniforme, viço e luminosidade natural."
               description="Renovação celular sob medida para suavizar manchas, linhas finas e devolver o brilho saudável da pele bem cuidada."
               duration="45 min"
-              image={est3}
+              image={est33}
               onBook={() => handleBooking('peeling')}
             />
           </div>
